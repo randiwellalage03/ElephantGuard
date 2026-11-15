@@ -1,0 +1,148 @@
+.elephants-page {
+  padding: 30px;
+}
+
+.elephants-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.elephants-header h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.elephants-header p {
+  margin: 0;
+  color: #718477;
+}
+
+.add-elephant-btn,
+.save-elephant-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #238457;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.elephants-table-wrapper {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.elephants-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.elephants-table th,
+.elephants-table td {
+  padding: 15px;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.elephants-table th {
+  color: #65796b;
+  font-size: 14px;
+}
+
+.status-active {
+  color: #16834c;
+  font-weight: 600;
+}
+
+.status-inactive {
+  color: #8a9290;
+  font-weight: 600;
+}
+
+.elephant-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.elephant-actions button,
+.elephant-modal-header button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #2d6650;
+}
+
+.elephant-actions .delete-btn {
+  color: #c94444;
+}
+
+.elephant-error {
+  color: #b42318;
+  background: #fff1f0;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.elephant-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: #00000080;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.elephant-modal {
+  width: 100%;
+  max-width: 450px;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.elephant-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.elephant-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.elephant-modal input,
+.elephant-modal select {
+  padding: 12px;
+  border: 1px solid #d2ded5;
+  border-radius: 7px;
+  width: 100%;
+}
+
+.save-elephant-btn {
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .elephants-page {
+    padding: 15px;
+  }
+
+  .elephants-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
