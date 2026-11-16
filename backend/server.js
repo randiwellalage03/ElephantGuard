@@ -5,6 +5,9 @@ require("dotenv").config();
 const pool = require("./config/db");
 const elephantRoutes = require("./routes/elephantRoutes");
 const locationRoutes = require("./routes/locationRoutes");
+const riskZoneRoutes = require("./routes/riskZoneRoutes");
+const earlyWarningRoutes = require("./routes/earlyWarningRoutes");
+const alertRoutes = require("./routes/alertRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -77,4 +80,7 @@ app.listen(PORT, () => {
 });
 
 app.use("/api/locations", locationRoutes);
+app.use("/api/risk-zones", riskZoneRoutes);
 app.use("/api/elephants", elephantRoutes);
+app.use("/api/early-warnings", earlyWarningRoutes);
+app.use("/api/alerts", alertRoutes);

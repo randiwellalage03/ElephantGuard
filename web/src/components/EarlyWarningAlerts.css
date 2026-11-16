@@ -1,0 +1,142 @@
+.early-warning-section {
+  margin-top: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e4e9e5;
+  border-radius: 14px;
+}
+
+.early-warning-header,
+.early-warning-title,
+.early-warning-card-top,
+.early-warning-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.early-warning-title {
+  justify-content: flex-start;
+  color: #b45309;
+}
+
+.early-warning-title h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #244d35;
+}
+
+.early-warning-demo-badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.early-warning-refresh {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid #d1ded4;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.early-warning-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.early-warning-description {
+  color: #718477;
+  font-size: 13px;
+  margin: 12px 0 20px;
+}
+
+.early-warning-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 280px), 1fr)
+  );
+  gap: 16px;
+}
+
+.early-warning-card {
+  padding: 18px;
+  background: #fafcfb;
+  border: 1px solid #e4e9e5;
+  border-left: 5px solid #16a34a;
+  border-radius: 10px;
+}
+
+.early-warning-card.high {
+  border-left-color: #dc2626;
+}
+
+.early-warning-card.medium {
+  border-left-color: #f59e0b;
+}
+
+.early-warning-risk {
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.early-warning-risk.high {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.early-warning-risk.medium {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.early-warning-risk.low {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.early-warning-card p {
+  margin: 14px 0;
+  color: #4b6354;
+}
+
+.early-warning-details {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  font-size: 13px;
+  color: #52685a;
+  margin-bottom: 12px;
+}
+
+.early-warning-card small {
+  color: #7a8e80;
+}
+
+.early-warning-error {
+  color: #b91c1c;
+}
+
+.early-warning-empty {
+  color: #52685a;
+}
+
+@media (max-width: 768px) {
+  .early-warning-section {
+    padding: 16px;
+  }
+
+  .early-warning-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
