@@ -35,6 +35,49 @@ function Alerts() {
     }
   };
 
+    const [updatingId, setUpdatingId] = useState(null);
+
+    const handleStatusChange = async (alertId, newStatus) => {
+    setUpdatingId(alertId);
+    setError("");
+
+    try {
+        const response = await fetch(
+        `${API_URL}/${alertId}/status`,
+        {
+            method: "PATCH",
+            headers: {
+            "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+            status: newStatus,
+            }),
+        }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+        throw new Error(
+            data.error || "Failed to update alert status"
+        );
+        }
+
+        // Update alert status in the UI
+        setAlerts((previousAlerts) =>
+        previousAlerts.map((alert) =>
+            alert.id === alertId
+            ? { ...alert, status: data.alert.status }
+            : alert
+        )
+        );
+    } catch (err) {
+        setError(err.message);
+    } finally {
+        setUpdatingId(null);
+    }
+    };
+
   useEffect(() => {
     fetchAlerts();
   }, []);
@@ -169,6 +212,43 @@ function Alerts() {
                       : "Unknown"}
                   </span>
                 </div>
+
+                <div className="alerts-item-actions">
+                <span
+                    className={`alerts-status-badge ${
+                    alert.status === "Resolved"
+                        ? "resolved"
+                        : "active"
+                    }`}
+                >
+                    {alert.status}
+                </span>
+
+                <button
+                    type="button"
+                    className={`alerts-status-btn ${
+                    alert.status === "Resolved"
+                        ? "reopen"
+                        : "resolve"
+                    }`}
+                    onClick={() =>
+                    handleStatusChange(
+                        alert.id,
+                        alert.status === "Resolved"
+                        ? "Active"
+                        : "Resolved"
+                    )
+                    }
+                    disabled={updatingId !== null}
+                >
+                    {updatingId === alert.id
+                    ? "Updating..."
+                    : alert.status === "Resolved"
+                    ? "Reopen"
+                    : "Resolve"}
+                </button>
+                </div>
+
               </div>
             ))}
           </div>

@@ -40,4 +40,58 @@ router.get("/", async (req, res) => {
   }
 });
 
+router.patch("/:id/status", async (req, res) => {
+  try {
+    const alertId = Number(req.params.id);
+    const { status } = req.body || {};
+
+    if (!Number.isSafeInteger(alertId) || alertId <= 0) {
+      return res.status(400).json({
+        error: "Invalid alert ID",
+      });
+    }
+
+    if (!["Active", "Resolved"].includes(status)) {
+      return res.status(400).json({
+        error: "Status must be Active or Resolved",
+      });
+    }
+
+    const result = await pool.query(
+      `
+      UPDATE alerts
+      SET status = $1
+      WHERE id = $2
+      RETURNING
+        id,
+        elephant_id,
+        message,
+        severity,
+        status,
+        alert_source,
+        created_at
+      `,
+      [status, alertId]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        error: "Alert not found",
+      });
+    }
+
+    res.json({
+      success: true,
+      message: "Alert status updated successfully",
+      alert: result.rows[0],
+    });
+  } catch (error) {
+    console.error("Update alert status error:", error);
+
+    res.status(500).json({
+      error: "Failed to update alert status",
+    });
+  }
+});
+
 module.exports = router;
