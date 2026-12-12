@@ -6,6 +6,7 @@ import {
   FileText,
 } from "lucide-react";
 import EarlyWarningAlerts from "../components/EarlyWarningAlerts";
+import AlertsOverview from "../components/AlertsOverview";
 import "./Dashboard.css";
 
 function Dashboard({ refreshKey = 0 }) {
@@ -117,6 +118,7 @@ function Dashboard({ refreshKey = 0 }) {
         </div>
       </div>
 
+      <AlertsOverview />
       <EarlyWarningAlerts />
     </div>
   );
