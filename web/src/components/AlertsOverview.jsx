@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import {
   Bell,
   BellRing,
@@ -11,40 +11,78 @@ import "./AlertsOverview.css";
 
 const API_URL =
   "http://localhost:5000/api/alerts/summary";
+  const REFRESH_INTERVAL = 30000;
 
 function AlertsOverview() {
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState(null);
 
-  const fetchSummary = async () => {
+  const requestRef = useRef(null);
+
+    
+const fetchSummary = useCallback(async (silent = false) => {
+  if (requestRef.current) {
+    return;
+  }
+
+  const controller = new AbortController();
+  requestRef.current = controller;
+
+  if (silent) {
+    setRefreshing(true);
+  } else {
     setLoading(true);
-    setError("");
+  }
 
-    try {
-      const response = await fetch(API_URL);
+  try {
+    const response = await fetch(API_URL, {
+      signal: controller.signal,
+    });
 
-      if (!response.ok) {
-        throw new Error("Failed to load alerts summary");
-      }
-
-      const data = await response.json();
-
-      if (!data.success || !data.summary) {
-        throw new Error("Invalid summary response");
-      }
-
-      setSummary(data.summary);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
+    if (!response.ok) {
+      throw new Error("Failed to load alerts summary");
     }
-  };
 
-  useEffect(() => {
-    fetchSummary();
-  }, []);
+    const data = await response.json();
+
+    if (!data.success || !data.summary) {
+      throw new Error("Invalid summary response");
+    }
+
+    setSummary(data.summary);
+    setLastUpdated(new Date());
+    setError("");
+  } catch (err) {
+    if (err.name !== "AbortError") {
+      setError(err.message);
+    }
+  } finally {
+    if (requestRef.current === controller) {
+      requestRef.current = null;
+      setLoading(false);
+      setRefreshing(false);
+    }
+  }
+}, []);
+  
+useEffect(() => {
+  fetchSummary();
+
+  const intervalId = setInterval(() => {
+    fetchSummary(true);
+  }, REFRESH_INTERVAL);
+
+  return () => {
+    clearInterval(intervalId);
+
+    const controller = requestRef.current;
+    requestRef.current = null;
+    controller?.abort();
+  };
+}, [fetchSummary]);
 
   const cards = [
     {
@@ -80,27 +118,49 @@ function AlertsOverview() {
           <h2>Alerts Overview</h2>
           <p>Monitor saved alert statistics</p>
         </div>
-
+        
         <button
-          type="button"
-          className="overview-refresh-btn"
-          onClick={fetchSummary}
-          disabled={loading}
+        type="button"
+        className="overview-refresh-btn"
+        onClick={() => fetchSummary(true)}
+        disabled={loading || refreshing}
         >
-          <RefreshCw
+        <RefreshCw
             size={16}
-            className={loading ? "overview-spinning" : ""}
-          />
+            className={
+            loading || refreshing
+                ? "overview-spinning"
+                : ""
+            }
+        />
 
-          {loading ? "Loading..." : "Refresh"}
+        {loading
+            ? "Loading..."
+            : refreshing
+            ? "Refreshing..."
+            : "Refresh"}
         </button>
+      </div>
+
+      <div className="overview-auto-refresh">
+        <span className="overview-live-dot"></span>
+
+        <span>
+            Auto-refresh enabled · Every 30s
+        </span>
+
+        {refreshing && (
+            <span className="overview-refreshing-text">
+            Updating...
+            </span>
+        )}
       </div>
 
       {loading ? (
         <p className="overview-loading">
           Loading alerts summary...
         </p>
-      ) : error ? (
+      ) : error && !summary ? (
         <p className="overview-error" role="alert">
           {error}
         </p>
@@ -128,9 +188,22 @@ function AlertsOverview() {
         </div>
       )}
 
-      <p className="overview-demo-note">
-        Statistics based on saved demo monitoring alerts.
-      </p>
+        {error && summary && (
+            <p className="overview-error" role="alert">
+                Refresh failed. Showing last saved results.
+            </p>
+        )}
+
+        <div className="overview-last-updated">
+        Last updated:{" "}
+        {lastUpdated
+            ? lastUpdated.toLocaleTimeString()
+            : "Not updated yet"}
+        </div>
+
+        <p className="overview-demo-note">
+            Statistics based on saved demo monitoring alerts.
+        </p>
     </section>
   );
 }

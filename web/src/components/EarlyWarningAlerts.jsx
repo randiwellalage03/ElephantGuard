@@ -1,20 +1,52 @@
-import { useEffect, useState } from "react";
-import { AlertTriangle, RefreshCw } from "lucide-react";
+import {
+  useEffect,
+  useState,
+  useRef,
+  useCallback,
+} from "react";
+
+import {
+  AlertTriangle,
+  RefreshCw,
+  Clock,
+} from "lucide-react";
+
 import "./EarlyWarningAlerts.css";
+
+const API_URL = "http://localhost:5000/api/early-warnings";
+const REFRESH_INTERVAL = 30000;
 
 function EarlyWarningAlerts() {
   const [warnings, setWarnings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const fetchWarnings = async () => {
-    setLoading(true);
-    setError("");
+  const [refreshing, setRefreshing] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState(null);
+
+  const requestRef = useRef(null);
+
+  // Fetch early warning data
+  const fetchWarnings = useCallback(async (silent = false) => {
+    // Prevent overlapping requests
+    if (requestRef.current) {
+      return;
+    }
+
+    const controller = new AbortController();
+    requestRef.current = controller;
+
+    if (silent) {
+      setRefreshing(true);
+    } else {
+      setLoading(true);
+    }
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/early-warnings"
-      );
+      const response = await fetch(API_URL, {
+        signal: controller.signal,
+        cache: "no-store",
+      });
 
       if (!response.ok) {
         throw new Error("Failed to fetch early warnings");
@@ -26,24 +58,59 @@ function EarlyWarningAlerts() {
         throw new Error("Invalid warning response");
       }
 
-      setWarnings(data.warnings);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+      if (
+        controller.signal.aborted ||
+        requestRef.current !== controller
+      ) {
+        return;
+      }
 
+      setWarnings(data.warnings);
+      setLastUpdated(new Date());
+      setError("");
+    } catch (err) {
+      if (
+        err.name !== "AbortError" &&
+        requestRef.current === controller
+      ) {
+        setError(err.message);
+      }
+    } finally {
+      if (requestRef.current === controller) {
+        requestRef.current = null;
+        setLoading(false);
+        setRefreshing(false);
+      }
+    }
+  }, []);
+
+  // Initial fetch and automatic refresh
   useEffect(() => {
     fetchWarnings();
-  }, []);
+
+    const intervalId = setInterval(() => {
+      fetchWarnings(true);
+    }, REFRESH_INTERVAL);
+
+    // Cleanup when component unmounts
+    return () => {
+      clearInterval(intervalId);
+
+      const controller = requestRef.current;
+      requestRef.current = null;
+
+      controller?.abort();
+    };
+  }, [fetchWarnings]);
 
   const getRiskClass = (level) => {
     switch (level?.toLowerCase()) {
       case "high":
         return "high";
+
       case "medium":
         return "medium";
+
       default:
         return "low";
     }
@@ -54,19 +121,34 @@ function EarlyWarningAlerts() {
       <div className="early-warning-header">
         <div className="early-warning-title">
           <AlertTriangle size={22} />
+
           <h2>Early Warning Alerts</h2>
+
           <span className="early-warning-demo-badge">
             DEMO
           </span>
         </div>
 
         <button
+          type="button"
           className="early-warning-refresh"
-          onClick={fetchWarnings}
-          disabled={loading}
+          onClick={() => fetchWarnings(true)}
+          disabled={loading || refreshing}
         >
-          <RefreshCw size={16} />
-          {loading ? "Loading..." : "Refresh"}
+          <RefreshCw
+            size={16}
+            className={
+              loading || refreshing
+                ? "early-warning-spinning"
+                : ""
+            }
+          />
+
+          {loading
+            ? "Loading..."
+            : refreshing
+            ? "Refreshing..."
+            : "Refresh"}
         </button>
       </div>
 
@@ -75,9 +157,25 @@ function EarlyWarningAlerts() {
         Not live safety alerts.
       </p>
 
+      {/* Automatic refresh indicator */}
+      <div className="early-warning-auto-refresh">
+        <span className="early-warning-live-dot"></span>
+
+        <span>
+          Auto-refresh enabled · Every 30s
+        </span>
+
+        {refreshing && (
+          <span className="early-warning-updating">
+            Updating...
+          </span>
+        )}
+      </div>
+
+      {/* Warning cards */}
       {loading ? (
         <p>Loading early warnings...</p>
-      ) : error ? (
+      ) : error && !lastUpdated ? (
         <p className="early-warning-error" role="alert">
           {error}
         </p>
@@ -132,6 +230,29 @@ function EarlyWarningAlerts() {
           ))}
         </div>
       )}
+
+      {/* Background refresh error */}
+      {error && lastUpdated && (
+        <p
+          className="early-warning-stale"
+          role="alert"
+        >
+          Refresh failed. Showing previously fetched
+          warning results. Data may be outdated.
+        </p>
+      )}
+
+      {/* Last successful refresh time */}
+      <div className="early-warning-last-updated">
+        <Clock size={14} />
+
+        <span>
+          Last updated:{" "}
+          {lastUpdated
+            ? lastUpdated.toLocaleTimeString()
+            : "Not updated yet"}
+        </span>
+      </div>
     </section>
   );
 }

@@ -130,4 +130,44 @@ router.get("/summary", async (req, res) => {
   }
 });
 
+/*
+ * GET /api/alerts/summary
+ * Dashboard Alerts Overview statistics
+ */
+router.get("/summary", async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT
+        COUNT(*)::int AS total_alerts,
+
+        COUNT(*) FILTER (
+          WHERE status = 'Active'
+        )::int AS active_alerts,
+
+        COUNT(*) FILTER (
+          WHERE status = 'Active'
+          AND severity = 'High'
+        )::int AS high_risk_alerts,
+
+        COUNT(*) FILTER (
+          WHERE status = 'Resolved'
+        )::int AS resolved_alerts
+
+      FROM alerts
+    `);
+
+    res.json({
+      success: true,
+      summary: result.rows[0],
+    });
+  } catch (error) {
+    console.error("Alert summary error:", error);
+
+    res.status(500).json({
+      success: false,
+      error: "Failed to fetch alert summary",
+    });
+  }
+});
+
 module.exports = router;
