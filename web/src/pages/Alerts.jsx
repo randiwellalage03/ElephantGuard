@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
-import { Bell, RefreshCw, AlertTriangle } from "lucide-react";
+import {
+    Bell,
+    RefreshCw,
+    AlertTriangle,
+    SearchX,
+    BellOff,
+    RotateCcw,
+} from "lucide-react";
 import "./Alerts.css";
 
 const API_URL = "http://localhost:5000/api/alerts";
@@ -248,7 +255,38 @@ const API_URL = "http://localhost:5000/api/alerts";
                 {error}
             </p>
             ) : filteredAlerts.length === 0 ? (
-            <p>No alerts found.</p>
+                <div className="alerts-empty-state" role="status">
+                    <div className="alerts-empty-icon">
+                        {alerts.length === 0 ? (
+                            <BellOff size={36} strokeWidth={1.6} />
+                        ) : (
+                            <SearchX size={36} strokeWidth={1.6} />
+                        )}
+                    </div>
+
+                    <h3>
+                        {alerts.length === 0
+                            ? "No alerts yet"
+                            : "No matching alerts found"}
+                    </h3>
+
+                    <p>
+                        {alerts.length === 0
+                            ? "Generated elephant monitoring alerts will appear here when available."
+                            : "We couldn't find any alerts matching your current search or filters. Try adjusting your criteria to see more results."}
+                    </p>
+
+                    {alerts.length > 0 && (
+                        <button
+                            type="button"
+                            className="alerts-empty-reset-btn"
+                            onClick={clearFilters}
+                        >
+                            <RotateCcw size={16} />
+                            Reset Filters
+                        </button>
+                    )}
+                </div>
             ) : (
             <div className="alerts-list">
                 {filteredAlerts.map((alert) => (

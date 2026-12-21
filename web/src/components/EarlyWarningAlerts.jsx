@@ -7,6 +7,7 @@ import {
 
 import {
   AlertTriangle,
+  AlertCircle,
   RefreshCw,
   Clock,
 } from "lucide-react";
@@ -20,7 +21,6 @@ function EarlyWarningAlerts() {
   const [warnings, setWarnings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
   const [refreshing, setRefreshing] = useState(false);
   const [lastUpdated, setLastUpdated] = useState(null);
 
@@ -59,8 +59,8 @@ function EarlyWarningAlerts() {
       }
 
       if (
-        controller.signal.aborted ||
-        requestRef.current !== controller
+          controller.signal.aborted ||
+          requestRef.current !== controller
       ) {
         return;
       }
@@ -70,10 +70,21 @@ function EarlyWarningAlerts() {
       setError("");
     } catch (err) {
       if (
-        err.name !== "AbortError" &&
-        requestRef.current === controller
+          err.name !== "AbortError" &&
+          !controller.signal.aborted &&
+          requestRef.current === controller
       ) {
-        setError(err.message);
+        console.error("Early Warning Alerts fetch error:", err);
+
+        if (err instanceof TypeError) {
+          setError(
+              "Unable to connect to the server. Please try again shortly."
+          );
+        } else {
+          setError(
+              "Early warning data is temporarily unavailable. Please try again shortly."
+          );
+        }
       }
     } finally {
       if (requestRef.current === controller) {
@@ -117,143 +128,172 @@ function EarlyWarningAlerts() {
   };
 
   return (
-    <section className="early-warning-section">
-      <div className="early-warning-header">
-        <div className="early-warning-title">
-          <AlertTriangle size={22} />
+      <section className="early-warning-section">
+        <div className="early-warning-header">
+          <div className="early-warning-title">
+            <AlertTriangle size={22} />
 
-          <h2>Early Warning Alerts</h2>
+            <h2>Early Warning Alerts</h2>
 
-          <span className="early-warning-demo-badge">
+            <span className="early-warning-demo-badge">
             DEMO
           </span>
+          </div>
+
+          <button
+              type="button"
+              className="early-warning-refresh"
+              onClick={() => fetchWarnings(true)}
+              disabled={loading || refreshing}
+          >
+            <RefreshCw
+                size={16}
+                className={
+                  loading || refreshing
+                      ? "early-warning-spinning"
+                      : ""
+                }
+            />
+
+            {loading
+                ? "Loading..."
+                : refreshing
+                    ? "Refreshing..."
+                    : "Refresh"}
+          </button>
         </div>
 
-        <button
-          type="button"
-          className="early-warning-refresh"
-          onClick={() => fetchWarnings(true)}
-          disabled={loading || refreshing}
-        >
-          <RefreshCw
-            size={16}
-            className={
-              loading || refreshing
-                ? "early-warning-spinning"
-                : ""
-            }
-          />
+        <p className="early-warning-description">
+          Simulated warnings based on stored GPS locations.
+          Not live safety alerts.
+        </p>
 
-          {loading
-            ? "Loading..."
-            : refreshing
-            ? "Refreshing..."
-            : "Refresh"}
-        </button>
-      </div>
+        {/* Automatic refresh indicator */}
+        <div className="early-warning-auto-refresh">
+          <span className="early-warning-live-dot"></span>
 
-      <p className="early-warning-description">
-        Simulated warnings based on stored GPS locations.
-        Not live safety alerts.
-      </p>
-
-      {/* Automatic refresh indicator */}
-      <div className="early-warning-auto-refresh">
-        <span className="early-warning-live-dot"></span>
-
-        <span>
+          <span>
           Auto-refresh enabled · Every 30s
         </span>
 
-        {refreshing && (
-          <span className="early-warning-updating">
+          {refreshing && (
+              <span className="early-warning-updating">
             Updating...
           </span>
+          )}
+        </div>
+
+        {/* User-friendly error notification */}
+        {error && (
+            <div className="early-warning-error" role="alert">
+              <AlertCircle
+                  size={22}
+                  className="early-warning-error-icon"
+                  aria-hidden="true"
+              />
+
+              <div className="early-warning-error-content">
+                <h3 className="early-warning-error-title">
+                  {lastUpdated
+                      ? "Unable to refresh early warnings"
+                      : "Unable to load early warnings"}
+                </h3>
+
+                <p className="early-warning-error-message">
+                  {error}
+                </p>
+
+                <p className="early-warning-error-note">
+                  {lastUpdated
+                      ? "Showing last successfully retrieved demo warnings. Data may be outdated."
+                      : "No early warning data available yet."}
+                </p>
+
+                <div className="early-warning-error-retry">
+                  <RefreshCw size={13} aria-hidden="true" />
+                  <span>Automatic retry is enabled.</span>
+                </div>
+              </div>
+            </div>
         )}
-      </div>
 
-      {/* Warning cards */}
-      {loading ? (
-        <p>Loading early warnings...</p>
-      ) : error && !lastUpdated ? (
-        <p className="early-warning-error" role="alert">
-          {error}
-        </p>
-      ) : warnings.length === 0 ? (
-        <p className="early-warning-empty">
-          No zone overlaps detected in the stored demo data.
-        </p>
-      ) : (
-        <div className="early-warning-list">
-          {warnings.map((warning) => (
-            <div
-              key={`${warning.elephant_id}-${warning.zone_id}`}
-              className={`early-warning-card ${getRiskClass(
-                warning.risk_level
-              )}`}
-            >
-              <div className="early-warning-card-top">
-                <strong>{warning.elephant_name}</strong>
+        {/* Initial loading state */}
+        {loading && !lastUpdated && (
+            <p className="early-warning-loading">
+              Loading early warnings...
+            </p>
+        )}
 
-                <span
-                  className={`early-warning-risk ${getRiskClass(
-                    warning.risk_level
-                  )}`}
-                >
+        {/* Empty result after a successful fetch */}
+        {lastUpdated && warnings.length === 0 && (
+            <p className="early-warning-empty">
+              {error
+                  ? "No zone overlaps were detected in the last successful update."
+                  : "No zone overlaps detected in the stored demo data."}
+            </p>
+        )}
+
+        {/* Preserve previous warnings during refresh failures */}
+        {lastUpdated && warnings.length > 0 && (
+            <div className="early-warning-list">
+              {warnings.map((warning) => (
+                  <div
+                      key={`${warning.elephant_id}-${warning.zone_id}`}
+                      className={`early-warning-card ${getRiskClass(
+                          warning.risk_level
+                      )}`}
+                  >
+                    <div className="early-warning-card-top">
+                      <strong>{warning.elephant_name}</strong>
+
+                      <span
+                          className={`early-warning-risk ${getRiskClass(
+                              warning.risk_level
+                          )}`}
+                      >
                   {warning.risk_level} Risk
                 </span>
-              </div>
+                    </div>
 
-              <p>
-                Inside <strong>{warning.zone_name}</strong>
-              </p>
+                    <p>
+                      Inside <strong>{warning.zone_name}</strong>
+                    </p>
 
-              <div className="early-warning-details">
+                    <div className="early-warning-details">
                 <span>
                   Distance: {warning.distance_meters} m
                 </span>
 
-                <span>
+                      <span>
                   Zone Radius: {warning.radius_meters} m
                 </span>
-              </div>
+                    </div>
 
-              <small>
-                GPS Recorded:{" "}
-                {warning.recorded_at
-                  ? new Date(
-                      warning.recorded_at
-                    ).toLocaleString()
-                  : "Unknown"}
-              </small>
+                    <small>
+                      GPS Recorded:{" "}
+                      {warning.recorded_at
+                          ? new Date(
+                              warning.recorded_at
+                          ).toLocaleString()
+                          : "Unknown"}
+                    </small>
+                  </div>
+              ))}
             </div>
-          ))}
-        </div>
-      )}
+        )}
 
-      {/* Background refresh error */}
-      {error && lastUpdated && (
-        <p
-          className="early-warning-stale"
-          role="alert"
-        >
-          Refresh failed. Showing previously fetched
-          warning results. Data may be outdated.
-        </p>
-      )}
+        {/* Last successful refresh time */}
+        <div className="early-warning-last-updated">
+          <Clock size={14} />
 
-      {/* Last successful refresh time */}
-      <div className="early-warning-last-updated">
-        <Clock size={14} />
-
-        <span>
+          <span>
           Last updated:{" "}
-          {lastUpdated
-            ? lastUpdated.toLocaleTimeString()
-            : "Not updated yet"}
+            {lastUpdated
+                ? lastUpdated.toLocaleTimeString()
+                : "Not updated yet"}
         </span>
-      </div>
-    </section>
+        </div>
+      </section>
   );
 }
 

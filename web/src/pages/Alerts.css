@@ -255,6 +255,130 @@
   margin: 0 0 18px;
 }
 
+.alerts-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 280px;
+  padding: 40px 24px;
+  background: linear-gradient(
+          145deg,
+          #f8fbf9,
+          #f1f7f3
+  );
+  border: 1px dashed #cfe1d5;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+.alerts-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 20px;
+  background: #e4f1e8;
+  color: #238457;
+  border: 1px solid #d3e7d9;
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px #edf5ef;
+}
+
+.alerts-empty-state h3 {
+  margin: 0 0 10px;
+  color: #20382f;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.alerts-empty-state p {
+  max-width: 430px;
+  margin: 0;
+  color: #64796b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.alerts-empty-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 11px 20px;
+  background: #238457;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+          background 0.2s ease,
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+}
+
+.alerts-empty-reset-btn:hover {
+  background: #1b6e48;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #23845726;
+}
+
+.alerts-empty-reset-btn:active {
+  transform: translateY(0);
+}
+
+.alerts-empty-reset-btn:focus-visible {
+  outline: 2px solid #238457;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .alerts-empty-state {
+    min-height: 250px;
+    padding: 30px 16px;
+  }
+
+  .alerts-empty-icon {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 18px;
+  }
+
+  .alerts-empty-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .alerts-empty-state h3 {
+    font-size: 18px;
+  }
+
+  .alerts-empty-state p {
+    font-size: 13px;
+  }
+
+  .alerts-empty-reset-btn {
+    width: 100%;
+    max-width: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alerts-empty-reset-btn {
+    transition: none;
+  }
+
+  .alerts-empty-reset-btn:hover {
+    transform: none;
+  }
+}
+
 @media (max-width: 1100px) {
   .alerts-filter-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));

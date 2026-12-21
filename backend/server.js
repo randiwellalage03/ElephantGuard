@@ -8,6 +8,10 @@ const locationRoutes = require("./routes/locationRoutes");
 const riskZoneRoutes = require("./routes/riskZoneRoutes");
 const earlyWarningRoutes = require("./routes/earlyWarningRoutes");
 const alertRoutes = require("./routes/alertRoutes");
+const {
+  startEarlyWarningScheduler,
+  stopEarlyWarningScheduler,
+} = require("./schedulers/earlyWarningScheduler");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -72,15 +76,97 @@ app.get("/api/dashboard/stats", async (req, res) => {
   }
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(
-    `ElephantGuard Backend running on port ${PORT}`
-  );
-});
-
 app.use("/api/locations", locationRoutes);
 app.use("/api/risk-zones", riskZoneRoutes);
 app.use("/api/elephants", elephantRoutes);
 app.use("/api/early-warnings", earlyWarningRoutes);
 app.use("/api/alerts", alertRoutes);
+
+// Start server
+const server = app.listen(PORT, () => {
+  console.log(
+      `ElephantGuard Backend running on port ${PORT}`
+  );
+
+  startEarlyWarningScheduler();
+});
+
+// Graceful shutdown state
+let isShuttingDown = false;
+
+// Graceful backend shutdown
+async function gracefulShutdown(signal) {
+  if (isShuttingDown) {
+    return;
+  }
+
+  isShuttingDown = true;
+
+  console.log(
+      `\n[Server] ${signal} received. Starting graceful shutdown...`
+  );
+
+  // Prevent shutdown from hanging indefinitely
+  const shutdownTimeout = setTimeout(() => {
+    console.error(
+        "[Server] Shutdown timeout exceeded. Forcing exit."
+    );
+
+    process.exit(1);
+  }, 15000);
+
+  try {
+    // Stop accepting new HTTP connections
+    const closeServer = new Promise((resolve, reject) => {
+      server.close((error) => {
+        if (error) {
+          reject(error);
+          return;
+        }
+
+        console.log("[Server] HTTP server closed.");
+
+        resolve();
+      });
+    });
+
+    // Stop scheduler and wait for active operations
+    await Promise.all([
+      stopEarlyWarningScheduler(),
+      closeServer,
+    ]);
+
+    // Close PostgreSQL connection pool
+    await pool.end();
+
+    console.log(
+        "[Server] PostgreSQL connection pool closed."
+    );
+
+    console.log(
+        "[Server] Graceful shutdown completed."
+    );
+
+    clearTimeout(shutdownTimeout);
+
+    process.exit(0);
+  } catch (error) {
+    clearTimeout(shutdownTimeout);
+
+    console.error(
+        "[Server] Shutdown failed:",
+        error.message
+    );
+
+    process.exit(1);
+  }
+}
+
+// Handle shutdown signals
+process.on("SIGINT", () => {
+  gracefulShutdown("SIGINT");
+});
+
+process.on("SIGTERM", () => {
+  gracefulShutdown("SIGTERM");
+});
