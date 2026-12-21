@@ -112,6 +112,35 @@ button {
   border-radius: 12px;
 }
 
+.topbar {
+  position: relative;
+  z-index: 1001;
+}
+
+.admin-profile {
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .admin-profile {
+    gap: 8px;
+  }
+
+  .topbar h2 {
+    font-size: 18px;
+  }
+
+  .sidebar {
+    z-index: 3000;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-profile > span {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;

@@ -1,5 +1,8 @@
 const pool = require("../config/db");
 const calculateDistance = require("../utils/distance");
+const {
+    createNotification
+} = require("./notificationService");
 
 // Validate GPS coordinates
 function isValidCoordinates(latitude, longitude) {
@@ -202,8 +205,15 @@ async function syncEarlyWarnings() {
             );
 
             if (insertResult.rowCount > 0) {
+                const savedAlert = insertResult.rows[0];
+
+                await createNotification(
+                    savedAlert.id,
+                    client
+                );
+
                 savedCount++;
-                savedAlerts.push(insertResult.rows[0]);
+                savedAlerts.push(savedAlert);
             }
         }
 

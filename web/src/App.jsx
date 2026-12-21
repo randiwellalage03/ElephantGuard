@@ -15,6 +15,7 @@ import Dashboard from "./pages/Dashboard";
 import Elephants from "./pages/Elephants";
 import TrackingMap from "./pages/TrackingMap";
 import Alerts from "./pages/Alerts";
+import NotificationBell from "./components/NotificationBell";
 
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard },
@@ -82,7 +83,12 @@ function App() {
           <h2>{activePage}</h2>
 
           <div className="admin-profile">
-            <Bell size={21} />
+            <NotificationBell
+                onViewAlerts={() => {
+                  setActivePage("Alerts");
+                  setSidebarOpen(false);
+                }}
+            />
             <span>Admin</span>
           </div>
         </header>

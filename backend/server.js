@@ -8,6 +8,7 @@ const locationRoutes = require("./routes/locationRoutes");
 const riskZoneRoutes = require("./routes/riskZoneRoutes");
 const earlyWarningRoutes = require("./routes/earlyWarningRoutes");
 const alertRoutes = require("./routes/alertRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
 const {
   startEarlyWarningScheduler,
   stopEarlyWarningScheduler,
@@ -81,6 +82,7 @@ app.use("/api/risk-zones", riskZoneRoutes);
 app.use("/api/elephants", elephantRoutes);
 app.use("/api/early-warnings", earlyWarningRoutes);
 app.use("/api/alerts", alertRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 // Start server
 const server = app.listen(PORT, () => {
