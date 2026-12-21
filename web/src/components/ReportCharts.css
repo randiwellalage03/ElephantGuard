@@ -1,0 +1,227 @@
+.report-charts-section {
+    min-width: 0;
+    margin-bottom: 24px;
+}
+
+.report-charts-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 18px;
+    color: #238457;
+}
+
+.report-charts-heading svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.report-charts-heading h2 {
+    margin: 0;
+    color: #20382f;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.report-charts-heading p {
+    margin: 6px 0 0;
+    color: #718477;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Chart grid */
+
+.report-charts-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: 18px;
+}
+
+.report-chart-card {
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e1e9e4;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px
+    rgba(22, 57, 46, 0.04);
+}
+
+.report-chart-header {
+    margin-bottom: 15px;
+}
+
+.report-chart-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #20382f;
+}
+
+.report-chart-header p {
+    margin: 7px 0 0;
+    font-size: 12px;
+    color: #718477;
+    line-height: 1.6;
+}
+
+/* Donut charts */
+
+.report-donut-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 240px;
+}
+
+.report-donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.report-donut-center strong {
+    color: #20382f;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.report-donut-center span {
+    color: #718477;
+    font-size: 11px;
+}
+
+/* Custom chart legend */
+
+.report-chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #edf1ee;
+}
+
+.report-chart-legend-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    color: #486456;
+}
+
+.report-chart-color {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    border-radius: 3px;
+}
+
+.report-chart-label {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.report-chart-legend-row strong {
+    color: #20382f;
+    font-size: 13px;
+}
+
+.report-chart-percent {
+    min-width: 50px;
+    text-align: right;
+    color: #718477;
+    font-size: 11px;
+}
+
+/* Bar charts */
+
+.report-bar-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.report-chart-card .recharts-text {
+    fill: #64796b;
+}
+
+.report-chart-card .recharts-tooltip-wrapper {
+    z-index: 2;
+}
+
+.report-chart-note {
+    margin: 12px 0 0;
+    color: #718477;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Empty chart state */
+
+.report-chart-empty {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #718477;
+    text-align: center;
+}
+
+.report-chart-empty svg {
+    color: #94b5a2;
+}
+
+.report-chart-empty p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+    .report-charts-grid {
+        gap: 14px;
+    }
+
+    .report-chart-card {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .report-charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-charts-heading h2 {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 480px) {
+    .report-chart-card {
+        padding: 14px;
+    }
+
+    .report-chart-header h3 {
+        font-size: 15px;
+    }
+
+    .report-donut-center strong {
+        font-size: 24px;
+    }
+}

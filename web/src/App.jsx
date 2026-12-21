@@ -16,6 +16,7 @@ import Elephants from "./pages/Elephants";
 import TrackingMap from "./pages/TrackingMap";
 import Alerts from "./pages/Alerts";
 import NotificationBell from "./components/NotificationBell";
+import Reports from "./pages/Reports";
 
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard },
@@ -101,6 +102,8 @@ function App() {
           <TrackingMap />
         ) : activePage === "Alerts" ? (
           <Alerts />
+        ) :  activePage === "Reports" ? (
+          <Reports />
         ) : (
           <div className="page-placeholder">
             <h2>{activePage}</h2>

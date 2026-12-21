@@ -1,0 +1,220 @@
+.reports-filters {
+    margin: 24px 0 16px;
+    padding: 22px;
+    border: 1px solid #e1e9e3;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.reports-filters-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 20px;
+    color: #246747;
+}
+
+.reports-filters-title h2 {
+    margin: 0;
+    color: #20382f;
+    font-size: 18px;
+}
+
+.reports-filters-fields {
+    padding: 0;
+    border: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.reports-filters-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr))
+        minmax(0, 1.35fr);
+    gap: 14px;
+}
+
+.reports-filters-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #435c4d;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 0;
+}
+
+.reports-filters-grid input,
+.reports-filters-grid select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #ccdcd1;
+    border-radius: 8px;
+    color: #20382f;
+    background: #ffffff;
+    font: inherit;
+    font-weight: 400;
+}
+
+.reports-filters-grid input:disabled,
+.reports-filters-grid select:disabled {
+    background: #f4f7f5;
+    color: #718477;
+}
+
+.reports-filters button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.reports-filters input:focus-visible,
+.reports-filters select:focus-visible,
+.reports-filters button:focus-visible {
+    outline: 2px solid #238457;
+    outline-offset: 2px;
+}
+
+.reports-filters-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.reports-filters-note {
+    margin: 0;
+    color: #607569;
+    font-size: 12px;
+}
+
+.reports-filters-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.reports-filters-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 14px;
+    min-height: 40px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reports-filters-reset {
+    color: #276747;
+    background: #edf4ef;
+    border: 1px solid #cfe1d5;
+}
+
+.reports-filters-apply {
+    color: #ffffff;
+    background: #238457;
+    border: 1px solid #238457;
+}
+
+.reports-filters-apply:hover:not(:disabled) {
+    background: #1b6d47;
+}
+
+.reports-filters-reset:hover:not(:disabled) {
+    background: #dceee2;
+}
+
+.reports-filters-feedback {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #991b1b;
+    background: #fef2f2;
+    font-size: 13px;
+}
+
+.reports-filters-retry {
+    background: transparent;
+    border: none;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+}
+
+.reports-filter-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #eaf4ed;
+    color: #285c40;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.reports-filter-summary small {
+    color: #52685a;
+    line-height: 1.5;
+}
+
+.reports-filter-empty {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid #e1e9e3;
+    border-radius: 10px;
+    color: #435c4d;
+}
+
+.reports-filter-empty svg {
+    flex-shrink: 0;
+    color: #238457;
+}
+
+.reports-filter-empty p {
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+    .reports-filters-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .reports-filters {
+        padding: 16px;
+    }
+
+    .reports-filters-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-filters-actions {
+        width: 100%;
+    }
+
+    .reports-filters-actions button {
+        flex: 1 1 auto;
+    }
+}
