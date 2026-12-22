@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Filter, RotateCcw } from "lucide-react";
 import "./ReportFilters.css";
+import { apiFetch } from "../services/apiClient";
 
 const ELEPHANTS_API =
     "http://localhost:5000/api/elephants";
@@ -53,8 +54,8 @@ function ReportFilters({ loading, onApply }) {
             setElephantsError("");
 
             try {
-                const response = await fetch(
-                    ELEPHANTS_API,
+                const response = await apiFetch(
+                    "http://localhost:5000/api/elephants",
                     {
                         signal: controller.signal,
                         cache: "no-store",

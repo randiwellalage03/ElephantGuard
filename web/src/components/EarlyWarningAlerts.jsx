@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import "./EarlyWarningAlerts.css";
+import { apiFetch } from "../services/apiClient";
 
 const API_URL = "http://localhost:5000/api/early-warnings";
 const REFRESH_INTERVAL = 30000;
@@ -43,7 +44,7 @@ function EarlyWarningAlerts() {
     }
 
     try {
-      const response = await fetch(API_URL, {
+      const response = await apiFetch(API_URL, {
         signal: controller.signal,
         cache: "no-store",
       });

@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import "./AlertsOverview.css";
+import { apiFetch } from "../services/apiClient";
 
 const API_URL = "http://localhost:5000/api/alerts/summary";
 const REFRESH_INTERVAL = 30000;
@@ -37,7 +38,7 @@ function AlertsOverview() {
     }
 
     try {
-      const response = await fetch(API_URL, {
+      const response = await apiFetch(API_URL, {
         signal: controller.signal,
       });
 

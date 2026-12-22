@@ -8,6 +8,7 @@ import {
 import EarlyWarningAlerts from "../components/EarlyWarningAlerts";
 import AlertsOverview from "../components/AlertsOverview";
 import "./Dashboard.css";
+import { apiFetch } from "../services/apiClient";
 
 function Dashboard({ refreshKey = 0 }) {
   const [dashboardStats, setDashboardStats] = useState(null);
@@ -19,7 +20,7 @@ function Dashboard({ refreshKey = 0 }) {
 
     const fetchDashboardStats = async () => {
       try {
-        const response = await fetch(
+        const response = await apiFetch(
           "http://localhost:5000/api/dashboard/stats"
         );
 

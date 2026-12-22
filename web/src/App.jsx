@@ -8,6 +8,7 @@ import {
   Settings,
   Leaf,
   Menu,
+  UsersRound,
 } from "lucide-react";
 
 import "./App.css";
@@ -17,6 +18,8 @@ import TrackingMap from "./pages/TrackingMap";
 import Alerts from "./pages/Alerts";
 import NotificationBell from "./components/NotificationBell";
 import Reports from "./pages/Reports";
+import Users from "./pages/Users";
+import { useAuth } from "./context/AuthContext";
 
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard },
@@ -24,6 +27,7 @@ const menuItems = [
   { name: "Tracking Map", icon: Map },
   { name: "Alerts", icon: Bell },
   { name: "Reports", icon: FileText },
+  { name: "User Management", icon: UsersRound },
   { name: "Settings", icon: Settings },
 ];
 
@@ -31,10 +35,23 @@ function App() {
   const [activePage, setActivePage] = useState("Dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [dashboardRefreshKey, setDashboardRefreshKey] = useState(0);
+  const {
+    user,
+    isAdmin,
+    signOut,
+    signingOut,
+    logoutError,
+  } = useAuth();
 
   const handleDataChanged = () => {
     setDashboardRefreshKey((previous) => previous + 1);
   };
+
+  const visibleMenuItems = menuItems.filter(
+      (item) =>
+          isAdmin ||
+          !["Settings", "Users", "User Management"].includes(item.name)
+  );
 
   return (
     <div className="app">
@@ -45,7 +62,7 @@ function App() {
         </div>
 
         <nav className="navigation">
-          {menuItems.map((item) => {
+          {visibleMenuItems.map((item) => {
             const Icon = item.icon;
 
             return (
@@ -90,9 +107,29 @@ function App() {
                   setSidebarOpen(false);
                 }}
             />
-            <span>Admin</span>
+            <div className="eg-auth-user">
+              <strong>{user.full_name}</strong>
+
+              <span className="eg-auth-role">
+                {user.role}
+              </span>
+            </div>
+
+            <button
+                className="eg-sign-out-btn"
+                onClick={signOut}
+                disabled={signingOut}
+            >
+              {signingOut ? "Signing out..." : "Sign Out"}
+            </button>
           </div>
         </header>
+
+        {logoutError && (
+            <div className="eg-logout-error" role="alert">
+              {logoutError}
+            </div>
+        )}
 
         {activePage === "Dashboard" ? (
           <Dashboard refreshKey={dashboardRefreshKey} />
@@ -102,8 +139,10 @@ function App() {
           <TrackingMap />
         ) : activePage === "Alerts" ? (
           <Alerts />
-        ) :  activePage === "Reports" ? (
-          <Reports />
+        ) : activePage === "Reports" ? (
+            <Reports />
+        ) : activePage === "User Management" && isAdmin ? (
+            <Users />
         ) : (
           <div className="page-placeholder">
             <h2>{activePage}</h2>

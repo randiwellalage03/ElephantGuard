@@ -120,6 +120,66 @@ button {
 .admin-profile {
   flex-shrink: 0;
 }
+.eg-auth-user {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eg-auth-user strong {
+  font-size: 13px;
+  color: #20382f;
+}
+
+.eg-auth-role {
+  font-size: 11px;
+  color: #238457;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.eg-sign-out-btn {
+  padding: 9px 13px;
+  border: 1px solid #d1ded4;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #276747;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.eg-sign-out-btn:hover:not(:disabled) {
+  background: #e4f4e9;
+}
+
+.eg-sign-out-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.eg-logout-error {
+  margin: 15px;
+  padding: 13px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .eg-auth-user strong {
+    max-width: 95px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .eg-sign-out-btn {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+}
 
 @media (max-width: 768px) {
   .admin-profile {

@@ -11,6 +11,7 @@ import {
 } from "react-leaflet";
 import { RefreshCw, MapPin, Route } from "lucide-react";
 import L from "leaflet";
+import { apiFetch } from "../services/apiClient";
 
 import "leaflet/dist/leaflet.css";
 import "./TrackingMap.css";
@@ -60,7 +61,7 @@ function TrackingMap() {
   const [error, setError] = useState("");
 
   const fetchLocations = useCallback(async () => {
-    const response = await fetch(`${API_BASE}/latest`);
+    const response = await apiFetch(`${API_BASE}/latest`);
 
     if (!response.ok) {
       throw new Error("Failed to fetch GPS locations");
@@ -84,7 +85,7 @@ function TrackingMap() {
     setHistoryLoading(true);
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         `${API_BASE}/history/${elephantId}`
       );
 
@@ -113,7 +114,7 @@ function TrackingMap() {
 
     async function loadInitialLocations() {
       try {
-        const response = await fetch(`${API_BASE}/latest`);
+        const response = await apiFetch(`${API_BASE}/latest`);
 
         if (!response.ok) {
           throw new Error("Failed to fetch GPS locations");
@@ -196,7 +197,7 @@ function TrackingMap() {
 
     const fetchRiskZones = async () => {
       try {
-        const response = await fetch(
+        const response = await apiFetch(
           "http://localhost:5000/api/risk-zones"
         );
 

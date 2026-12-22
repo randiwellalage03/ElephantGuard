@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import "./Reports.css";
+import { apiFetch } from "../services/apiClient";
 
 import ReportCharts from "../components/ReportCharts";
 import ReportFilters from "../components/ReportFilters";
@@ -179,7 +180,7 @@ function Reports() {
 
                 const results = await Promise.all(
                     REPORT_ENDPOINTS.map(async (endpoint) => {
-                        const response = await fetch(
+                        const response = await apiFetch(
                             `${API_URL}/${endpoint}${suffix}`,
                             {
                                 signal: controller.signal,

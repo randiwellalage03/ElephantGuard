@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, X } from "lucide-react";
 import "./Elephants.css";
+import { apiFetch } from "../services/apiClient";
+import { useAuth } from "../context/AuthContext";
 
 const API_URL = "http://localhost:5000/api/elephants";
 
@@ -18,10 +20,11 @@ function Elephants({ onDataChanged }) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const { isAdmin } = useAuth();
 
   const fetchElephants = async () => {
     try {
-      const response = await fetch(API_URL);
+      const response = await apiFetch(API_URL);
 
       if (!response.ok) {
         throw new Error("Failed to load elephants");
@@ -70,7 +73,7 @@ function Elephants({ onDataChanged }) {
         ? `${API_URL}/${editingId}`
         : API_URL;
 
-      const response = await fetch(url, {
+      const response = await apiFetch(url, {
         method: editingId ? "PUT" : "POST",
         headers: {
           "Content-Type": "application/json",
@@ -107,7 +110,7 @@ function Elephants({ onDataChanged }) {
     setError("");
 
     try {
-      const response = await fetch(`${API_URL}/${id}`, {
+      const response = await apiFetch(`${API_URL}/${id}`, {
         method: "DELETE",
       });
 
@@ -132,10 +135,15 @@ function Elephants({ onDataChanged }) {
           <p>Manage elephant tracking records</p>
         </div>
 
-        <button className="add-elephant-btn" onClick={openAddForm}>
-          <Plus size={18} />
-          Add Elephant
-        </button>
+        {isAdmin && (
+            <button
+                className="add-elephant-btn"
+                onClick={openAddForm}
+            >
+              <Plus size={18} />
+              Add Elephant
+            </button>
+        )}
       </div>
 
       {error && (
@@ -180,22 +188,28 @@ function Elephants({ onDataChanged }) {
                       </span>
                     </td>
                     <td>
-                      <div className="elephant-actions">
-                        <button
-                          aria-label={`Edit ${elephant.name}`}
-                          onClick={() => openEditForm(elephant)}
-                        >
-                          <Pencil size={18} />
-                        </button>
+                      {isAdmin ? (
+                          <div className="elephant-actions">
 
-                        <button
-                          className="delete-btn"
-                          aria-label={`Delete ${elephant.name}`}
-                          onClick={() => handleDelete(elephant.id)}
-                        >
-                          <Trash2 size={18} />
-                        </button>
-                      </div>
+                            <button
+                                aria-label={`Edit ${elephant.name}`}
+                                onClick={() => openEditForm(elephant)}
+                            >
+                              <Pencil size={18} />
+                            </button>
+
+                            <button
+                                className="delete-btn"
+                                aria-label={`Delete ${elephant.name}`}
+                                onClick={() => handleDelete(elephant.id)}
+                            >
+                              <Trash2 size={18} />
+                            </button>
+
+                          </div>
+                      ) : (
+                          <span>View only</span>
+                      )}
                     </td>
                   </tr>
                 ))
@@ -205,7 +219,7 @@ function Elephants({ onDataChanged }) {
         )}
       </div>
 
-      {showForm && (
+      {showForm && isAdmin && (
         <div className="elephant-modal-overlay">
           <div className="elephant-modal">
             <div className="elephant-modal-header">

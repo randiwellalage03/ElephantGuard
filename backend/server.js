@@ -10,19 +10,46 @@ const earlyWarningRoutes = require("./routes/earlyWarningRoutes");
 const alertRoutes = require("./routes/alertRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const reportRoutes = require("./routes/reportRoutes");
+const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
+
 const {
   startEarlyWarningScheduler,
   stopEarlyWarningScheduler,
 } = require("./schedulers/earlyWarningScheduler");
 
+const {
+  FRONTEND_ORIGIN,
+  sessionStore,
+  sessionMiddleware,
+} = require("./config/sessionConfig");
+
+const {
+  requireAuthTransport,
+  requireAuth,
+} = require("./middleware/authMiddleware");
+
+const {
+  requireApiAuthorization,
+} = require("./middleware/authorizationMiddleware");
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: FRONTEND_ORIGIN,
+  credentials: true,
 }));
 
 app.use(express.json());
+app.use(sessionMiddleware);
+app.use("/api/auth", authRoutes);
+app.use(
+    "/api",
+    requireAuthTransport,
+    requireAuth,
+    requireApiAuthorization
+);
 
 // Home
 app.get("/", (req, res) => {
@@ -85,6 +112,7 @@ app.use("/api/early-warnings", earlyWarningRoutes);
 app.use("/api/alerts", alertRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/reports", reportRoutes);
+app.use("/api/users", userRoutes);
 
 // Start server
 const server = app.listen(PORT, () => {
@@ -141,6 +169,10 @@ async function gracefulShutdown(signal) {
     ]);
 
     // Close PostgreSQL connection pool
+    await sessionStore.close();
+
+    console.log("Session store closed.");
+
     await pool.end();
 
     console.log(

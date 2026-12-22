@@ -8,6 +8,8 @@ import {
     RotateCcw,
 } from "lucide-react";
 import "./Alerts.css";
+import { apiFetch } from "../services/apiClient";
+import { useAuth } from "../context/AuthContext";
 
 const API_URL = "http://localhost:5000/api/alerts";
 
@@ -19,13 +21,13 @@ const API_URL = "http://localhost:5000/api/alerts";
     const [severityFilter, setSeverityFilter] = useState("All");
     const [statusFilter, setStatusFilter] = useState("All");
     const [sourceFilter, setSourceFilter] = useState("All");
-
+    const { isAdmin } = useAuth();
     const fetchAlerts = async () => {
         setLoading(true);
         setError("");
 
         try {
-        const response = await fetch(API_URL);
+        const response = await apiFetch(API_URL);
 
         if (!response.ok) {
             throw new Error("Failed to fetch alerts");
@@ -52,17 +54,17 @@ const API_URL = "http://localhost:5000/api/alerts";
     setError("");
 
     try {
-        const response = await fetch(
-        `${API_URL}/${alertId}/status`,
-        {
-            method: "PATCH",
-            headers: {
-            "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-            status: newStatus,
-            }),
-        }
+        const response = await apiFetch(
+            `${API_URL}/${alertId}/status`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    status: newStatus,
+                }),
+            }
         );
 
         const data = await response.json();
@@ -344,29 +346,31 @@ const API_URL = "http://localhost:5000/api/alerts";
                     {alert.status}
                 </span>
 
-                <button
-                    type="button"
-                    className={`alerts-status-btn ${
-                    alert.status === "Resolved"
-                        ? "reopen"
-                        : "resolve"
-                    }`}
-                    onClick={() =>
-                    handleStatusChange(
-                        alert.id,
+                {isAdmin && (
+                    <button
+                        type="button"
+                        className={`alerts-status-btn ${
                         alert.status === "Resolved"
-                        ? "Active"
-                        : "Resolved"
-                    )
-                    }
-                    disabled={updatingId !== null}
-                >
-                    {updatingId === alert.id
-                    ? "Updating..."
-                    : alert.status === "Resolved"
-                    ? "Reopen"
-                    : "Resolve"}
-                </button>
+                            ? "reopen"
+                            : "resolve"
+                        }`}
+                        onClick={() =>
+                        handleStatusChange(
+                            alert.id,
+                            alert.status === "Resolved"
+                            ? "Active"
+                            : "Resolved"
+                        )
+                        }
+                        disabled={updatingId !== null}
+                    >
+                        {updatingId === alert.id
+                        ? "Updating..."
+                        : alert.status === "Resolved"
+                        ? "Reopen"
+                        : "Resolve"}
+                    </button>
+                )}
                 </div>
 
                 </div>

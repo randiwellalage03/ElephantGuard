@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import "./NotificationBell.css";
+import { apiFetch } from "../services/apiClient";
 
 const API_URL = "http://localhost:5000/api/notifications";
 
@@ -37,10 +38,10 @@ function NotificationBell({ onViewAlerts }) {
         setRefreshing(true);
         try {
             const options = { signal: controller.signal, cache: "no-store" };
-            const listResponse = await fetch(API_URL, options);
+            const listResponse = await apiFetch(API_URL, options);
             if (!listResponse.ok) throw new Error("Notification list failed");
             const listData = await listResponse.json();
-            const countResponse = await fetch(`${API_URL}/unread-count`, options);
+            const countResponse = await apiFetch(`${API_URL}/unread-count`, options);
             if (!countResponse.ok) throw new Error("Unread count failed");
             const countData = await countResponse.json();
             if (listData.success !== true || countData.success !== true ||
@@ -90,7 +91,7 @@ function NotificationBell({ onViewAlerts }) {
         setActionError("");
         try {
             const endpoint = id === null ? "read-all" : `${encodeURIComponent(id)}/read`;
-            const response = await fetch(`${API_URL}/${endpoint}`, {
+            const response = await apiFetch(`${API_URL}/${endpoint}`, {
                 method: "PATCH", signal: controller.signal,
             });
             const data = await response.json();
