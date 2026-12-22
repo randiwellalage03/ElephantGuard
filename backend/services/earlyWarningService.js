@@ -60,18 +60,19 @@ async function calculateEarlyWarnings(db = pool) {
 
     // Fetch valid risk zones
     const zoneResult = await db.query(`
-    SELECT
-      id,
-      name,
-      risk_level,
-      latitude,
-      longitude,
-      radius_meters
-    FROM risk_zones
-    WHERE latitude IS NOT NULL
-      AND longitude IS NOT NULL
-      AND radius_meters > 0
-  `);
+        SELECT
+            id,
+            name,
+            risk_level,
+            latitude,
+            longitude,
+            radius_meters
+        FROM risk_zones
+        WHERE is_active = TRUE
+          AND latitude IS NOT NULL
+          AND longitude IS NOT NULL
+          AND radius_meters > 0
+    `);
 
     const warnings = [];
 

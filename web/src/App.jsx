@@ -9,6 +9,7 @@ import {
   Leaf,
   Menu,
   UsersRound,
+  MapPin,
 } from "lucide-react";
 
 import "./App.css";
@@ -19,12 +20,15 @@ import Alerts from "./pages/Alerts";
 import NotificationBell from "./components/NotificationBell";
 import Reports from "./pages/Reports";
 import Users from "./pages/Users";
+import RiskZones from "./pages/RiskZones";
+
 import { useAuth } from "./context/AuthContext";
 
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard },
   { name: "Elephants", icon: PawPrint },
   { name: "Tracking Map", icon: Map },
+  { name: "Risk Zones", icon: MapPin },
   { name: "Alerts", icon: Bell },
   { name: "Reports", icon: FileText },
   { name: "User Management", icon: UsersRound },
@@ -136,9 +140,11 @@ function App() {
         ) : activePage === "Elephants" ? (
           <Elephants onDataChanged={handleDataChanged} />
         ) : activePage === "Tracking Map" ? (
-          <TrackingMap />
+            <TrackingMap />
+        ) : activePage === "Risk Zones" ? (
+            <RiskZones />
         ) : activePage === "Alerts" ? (
-          <Alerts />
+            <Alerts />
         ) : activePage === "Reports" ? (
             <Reports />
         ) : activePage === "User Management" && isAdmin ? (

@@ -198,7 +198,7 @@ function TrackingMap() {
     const fetchRiskZones = async () => {
       try {
         const response = await apiFetch(
-          "http://localhost:5000/api/risk-zones"
+            "http://localhost:5000/api/risk-zones?active_only=true"
         );
 
         if (!response.ok) {

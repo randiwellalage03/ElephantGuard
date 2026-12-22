@@ -1,0 +1,660 @@
+.risk-zones-page {
+    padding: 30px;
+}
+
+/* Header */
+
+.risk-zones-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.risk-zones-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    font-size: 28px;
+    color: #20382f;
+}
+
+.risk-zones-header h1 svg {
+    color: #238457;
+    flex-shrink: 0;
+}
+
+.risk-zones-header p {
+    margin: 0;
+    color: #718477;
+}
+
+/* Refresh */
+
+.rz-refresh-btn,
+.rz-reset-btn,
+.rz-retry-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    white-space: nowrap;
+}
+
+.rz-refresh-btn {
+    background: #238457;
+    color: white;
+    border: 1px solid #238457;
+}
+
+.rz-refresh-btn:hover:not(:disabled) {
+    background: #1d704a;
+}
+
+.rz-refresh-btn:disabled,
+.rz-retry-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.rz-last-updated {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #718477;
+    font-size: 12px;
+    margin: 14px 0 24px;
+}
+
+/* Summary cards */
+
+.rz-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.rz-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid #e4e9e5;
+    box-shadow: 0 4px 15px #00000005;
+}
+
+.rz-stat-card p {
+    margin: 0 0 8px;
+    color: #718477;
+    font-size: 13px;
+}
+
+.rz-stat-card h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #20382f;
+}
+
+.rz-stat-icon,
+.rz-zone-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+}
+
+.rz-stat-icon {
+    width: 50px;
+    height: 50px;
+}
+
+.rz-stat-icon.total,
+.rz-stat-icon.active {
+    background: #e4f4e9;
+    color: #238457;
+}
+
+.rz-stat-icon.inactive {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.rz-stat-icon.high {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Zones list and filters */
+
+.rz-list-section {
+    padding: 24px;
+    background: white;
+    border: 1px solid #e4e9e5;
+    border-radius: 12px;
+}
+
+.rz-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.rz-list-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.rz-filter-bar {
+    display: grid;
+    grid-template-columns:
+    minmax(180px, 2fr)
+    repeat(2, minmax(130px, 1fr))
+    auto;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.rz-search-field {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    color: #718477;
+    border: 1px solid #d1ded4;
+    border-radius: 8px;
+}
+
+.rz-search-field input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    font: inherit;
+    color: #20382f;
+}
+
+.rz-filter-bar select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #d1ded4;
+    border-radius: 8px;
+    background: white;
+    color: #20382f;
+    font: inherit;
+}
+
+.rz-search-field:focus-within,
+.rz-filter-bar select:focus-visible {
+    outline: 2px solid #238457;
+    outline-offset: 1px;
+}
+
+.rz-reset-btn {
+    color: #276747;
+    background: #edf4ef;
+    border: 1px solid #cfe1d5;
+}
+
+.rz-reset-btn:hover {
+    background: #dceee2;
+}
+
+.rz-result-count {
+    color: #718477;
+    font-size: 13px;
+    margin: 0 0 20px;
+}
+
+/* Zone cards */
+
+.rz-zone-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.rz-zone-card {
+    padding: 20px;
+    border: 1px solid #e4e9e5;
+    border-radius: 12px;
+    border-left: 4px solid #238457;
+    background: #fafcfb;
+    min-width: 0;
+}
+
+.rz-zone-card.high {
+    border-left-color: #dc2626;
+}
+
+.rz-zone-card.medium {
+    border-left-color: #f59e0b;
+}
+
+.rz-zone-card.low {
+    border-left-color: #16a34a;
+}
+
+.rz-zone-card-header,
+.rz-zone-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rz-zone-card-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.rz-zone-title {
+    min-width: 0;
+}
+
+.rz-zone-title h3 {
+    margin: 0 0 5px;
+    color: #20382f;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.rz-zone-title span {
+    color: #718477;
+    font-size: 12px;
+}
+
+.rz-zone-icon {
+    width: 44px;
+    height: 44px;
+}
+
+.rz-zone-icon.high,
+.rz-risk-badge.high {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.rz-zone-icon.medium,
+.rz-risk-badge.medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.rz-zone-icon.low,
+.rz-risk-badge.low {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.rz-risk-badge,
+.rz-status-badge {
+    font-weight: 600;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/* Coordinates and radius */
+
+.rz-zone-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+    padding: 16px 0;
+    border-top: 1px solid #e4e9e5;
+    border-bottom: 1px solid #e4e9e5;
+}
+
+.rz-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rz-detail span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #718477;
+    font-size: 12px;
+}
+
+.rz-detail strong {
+    font-size: 15px;
+    color: #20382f;
+    overflow-wrap: anywhere;
+}
+
+/* Zone status */
+
+.rz-zone-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.rz-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 20px;
+}
+
+.rz-status-badge.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.rz-status-badge.inactive {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.rz-zone-footer small {
+    color: #718477;
+    font-size: 11px;
+}
+
+/* Empty and loading states */
+
+.rz-empty-state,
+.rz-loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    text-align: center;
+    color: #718477;
+}
+
+.rz-loading-state {
+    background: white;
+    border-radius: 12px;
+}
+
+.rz-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    background: #edf4ef;
+    color: #718477;
+    border-radius: 50%;
+}
+
+.rz-empty-state h3 {
+    margin: 17px 0 6px;
+    color: #20382f;
+}
+
+.rz-empty-state p {
+    margin: 0 0 20px;
+    font-size: 14px;
+}
+
+/* Error notification */
+
+.rz-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.rz-error > svg {
+    flex-shrink: 0;
+}
+
+.rz-error-content p {
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+.rz-retry-btn {
+    margin-top: 6px;
+    color: #b91c1c;
+    background: white;
+    border: 1px solid #fecaca;
+    font-size: 13px;
+}
+
+.rz-demo-note {
+    margin-top: 15px;
+    color: #718477;
+    font-size: 12px;
+}
+
+/* Refresh animation */
+
+.rz-spinning {
+    animation: rz-spin 1s linear infinite;
+}
+
+@keyframes rz-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rz-spinning {
+        animation: none;
+    }
+}
+
+/* Responsive design */
+
+@media (max-width: 1200px) {
+    .rz-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rz-filter-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 950px) {
+    .rz-zone-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .risk-zones-page {
+        padding: 15px;
+    }
+
+    .risk-zones-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .risk-zones-header h1 {
+        font-size: 23px;
+    }
+
+    .rz-list-section {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .rz-stats-grid,
+    .rz-filter-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .rz-zone-card {
+        padding: 15px;
+    }
+
+    .rz-zone-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.rz-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.rz-add-btn,
+.rz-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rz-add-btn {
+    background: #238457;
+    color: white;
+    border: 1px solid #238457;
+}
+
+.rz-add-btn:hover {
+    background: #1d704a;
+}
+
+.rz-header-actions .rz-refresh-btn {
+    background: white;
+    color: #276747;
+    border: 1px solid #d1ded4;
+}
+
+.rz-header-actions .rz-refresh-btn:hover:not(:disabled) {
+    background: #edf4ef;
+}
+
+.rz-edit-btn {
+    background: #edf4ef;
+    color: #276747;
+    border: 1px solid #cfe1d5;
+    font-size: 12px;
+    padding: 7px 12px;
+    margin-left: auto;
+}
+
+.rz-edit-btn:hover {
+    background: #dceee2;
+}
+
+.rz-success-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #ecfdf3;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* Activate and deactivate actions */
+
+.rz-zone-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.rz-zone-actions .rz-edit-btn {
+    margin-left: 0;
+}
+
+.rz-toggle-status-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rz-toggle-status-btn.deactivate {
+    background: #fff1f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.rz-toggle-status-btn.deactivate:hover:not(:disabled) {
+    background: #fee2e2;
+}
+
+.rz-toggle-status-btn.activate {
+    background: #ecfdf3;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+.rz-toggle-status-btn.activate:hover:not(:disabled) {
+    background: #dcfce7;
+}
+
+.rz-toggle-status-btn:disabled,
+.rz-edit-btn:disabled,
+.rz-add-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .rz-zone-actions {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .rz-zone-actions button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .rz-header-actions {
+        width: 100%;
+    }
+
+    .rz-header-actions button {
+        flex: 1;
+    }
+}
