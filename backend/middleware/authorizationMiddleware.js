@@ -17,6 +17,7 @@ const READ_WRITE_RESOURCES = new Set([
     "alerts",
     "notifications",
     "users",
+    "sightings",
 ]);
 
 const WRITE_METHODS = new Set([

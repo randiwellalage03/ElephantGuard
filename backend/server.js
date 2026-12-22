@@ -12,6 +12,7 @@ const notificationRoutes = require("./routes/notificationRoutes");
 const reportRoutes = require("./routes/reportRoutes");
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
+const sightingRoutes = require("./routes/sightingRoutes");
 
 const {
   startEarlyWarningScheduler,
@@ -107,6 +108,7 @@ app.get("/api/dashboard/stats", async (req, res) => {
 
 app.use("/api/locations", locationRoutes);
 app.use("/api/risk-zones", riskZoneRoutes);
+app.use("/api/sightings", sightingRoutes);
 app.use("/api/elephants", elephantRoutes);
 app.use("/api/early-warnings", earlyWarningRoutes);
 app.use("/api/alerts", alertRoutes);

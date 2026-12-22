@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import EarlyWarningAlerts from "../components/EarlyWarningAlerts";
 import AlertsOverview from "../components/AlertsOverview";
+import SightingsOverview from "../components/SightingsOverview";
 import "./Dashboard.css";
 import { apiFetch } from "../services/apiClient";
 
@@ -69,7 +70,7 @@ function Dashboard({ refreshKey = 0 }) {
       icon: Map,
     },
     {
-      title: "Total Reports",
+      title: "Total Sightings",
       value: dashboardStats?.totalReports ?? 0,
       icon: FileText,
     },
@@ -121,6 +122,7 @@ function Dashboard({ refreshKey = 0 }) {
 
       <AlertsOverview />
       <EarlyWarningAlerts />
+      <SightingsOverview />
     </div>
   );
 }

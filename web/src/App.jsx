@@ -10,6 +10,7 @@ import {
   Menu,
   UsersRound,
   MapPin,
+  Binoculars,
 } from "lucide-react";
 
 import "./App.css";
@@ -21,6 +22,7 @@ import NotificationBell from "./components/NotificationBell";
 import Reports from "./pages/Reports";
 import Users from "./pages/Users";
 import RiskZones from "./pages/RiskZones";
+import Sightings from "./pages/Sightings";
 
 import { useAuth } from "./context/AuthContext";
 
@@ -29,6 +31,7 @@ const menuItems = [
   { name: "Elephants", icon: PawPrint },
   { name: "Tracking Map", icon: Map },
   { name: "Risk Zones", icon: MapPin },
+  { name: "Sightings", icon: Binoculars },
   { name: "Alerts", icon: Bell },
   { name: "Reports", icon: FileText },
   { name: "User Management", icon: UsersRound },
@@ -143,6 +146,8 @@ function App() {
             <TrackingMap />
         ) : activePage === "Risk Zones" ? (
             <RiskZones />
+        ) : activePage === "Sightings" ? (
+            <Sightings onDataChanged={handleDataChanged} />
         ) : activePage === "Alerts" ? (
             <Alerts />
         ) : activePage === "Reports" ? (

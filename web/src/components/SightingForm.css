@@ -1,0 +1,276 @@
+/* Modal dialog */
+
+.sg-form-dialog {
+    width: min(740px, calc(100% - 30px));
+    max-height: 90vh;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid #e4e9e5;
+    border-radius: 16px;
+    background: white;
+    color: #20382f;
+    box-shadow: 0 20px 70px #00000030;
+}
+
+.sg-form-dialog::backdrop {
+    background: #102c25a6;
+    backdrop-filter: blur(2px);
+}
+
+/* Header */
+
+.sg-form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 24px;
+    border-bottom: 1px solid #e4e9e5;
+}
+
+.sg-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.sg-form-heading-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #e4f4e9;
+    color: #238457;
+    border-radius: 12px;
+}
+
+.sg-form-heading h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+}
+
+.sg-form-heading p {
+    margin: 0;
+    font-size: 13px;
+    color: #718477;
+}
+
+.sg-form-close {
+    padding: 6px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    color: #718477;
+    cursor: pointer;
+}
+
+/* Form fields */
+
+.sg-sighting-form {
+    padding: 24px;
+}
+
+.sg-sighting-form fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border: 0;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.sg-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.sg-form-field > label {
+    color: #20382f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sg-form-field > input,
+.sg-form-field > select,
+.sg-form-field > textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    color: #20382f;
+    background: white;
+    border: 1px solid #d1ded4;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.sg-form-field > textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.sg-form-field > input:focus,
+.sg-form-field > select:focus,
+.sg-form-field > textarea:focus {
+    outline: 2px solid #238457;
+    outline-offset: 1px;
+}
+
+.sg-form-field small {
+    color: #718477;
+    font-size: 11px;
+}
+
+.sg-form-field .sg-character-count {
+    text-align: right;
+}
+
+.sg-form-coordinate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Notifications */
+
+.sg-form-error,
+.sg-form-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.sg-form-error svg,
+.sg-form-info svg {
+    flex-shrink: 0;
+}
+
+.sg-form-error {
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+}
+
+.sg-form-info {
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+}
+
+.sg-form-retry {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 0;
+    background: transparent;
+    color: #b91c1c;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Pending status */
+
+.sg-form-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 13px;
+    background: #f8faf9;
+    border: 1px solid #e4e9e5;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #718477;
+}
+
+.sg-form-status strong {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 12px;
+}
+
+/* Form actions */
+
+.sg-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 24px;
+    border-top: 1px solid #e4e9e5;
+}
+
+.sg-form-cancel-btn,
+.sg-form-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sg-form-cancel-btn {
+    background: white;
+    color: #52685a;
+    border: 1px solid #d1ded4;
+}
+
+.sg-form-save-btn {
+    background: #238457;
+    color: white;
+    border: 1px solid #238457;
+}
+
+.sg-form-save-btn:hover:not(:disabled) {
+    background: #1d704a;
+}
+
+.sg-sighting-form button:disabled,
+.sg-form-close:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive layout */
+
+@media (max-width: 480px) {
+    .sg-form-header,
+    .sg-sighting-form {
+        padding: 17px;
+    }
+
+    .sg-form-heading h2 {
+        font-size: 18px;
+    }
+
+    .sg-form-coordinate-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sg-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .sg-form-actions button {
+        width: 100%;
+    }
+}
