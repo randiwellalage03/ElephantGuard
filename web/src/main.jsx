@@ -1,5 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import {
+    RefreshPreferencesProvider,
+} from "./context/RefreshPreferencesContext";
 
 import "./index.css";
 
@@ -14,7 +17,9 @@ createRoot(document.getElementById("root")).render(
     <StrictMode>
         <AuthProvider>
             <AuthGate>
-                <App />
+                <RefreshPreferencesProvider>
+                    <App />
+                </RefreshPreferencesProvider>
             </AuthGate>
         </AuthProvider>
     </StrictMode>

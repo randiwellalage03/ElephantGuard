@@ -14,11 +14,19 @@ import {
 
 import "./EarlyWarningAlerts.css";
 import { apiFetch } from "../services/apiClient";
+import {
+  useRefreshPreferences,
+} from "../context/RefreshPreferencesContext";
 
 const API_URL = "http://localhost:5000/api/early-warnings";
-const REFRESH_INTERVAL = 30000;
 
 function EarlyWarningAlerts() {
+  const { dashboardRefreshSeconds } =
+      useRefreshPreferences();
+
+  const REFRESH_INTERVAL =
+      dashboardRefreshSeconds * 1000;
+
   const [warnings, setWarnings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -113,7 +121,7 @@ function EarlyWarningAlerts() {
 
       controller?.abort();
     };
-  }, [fetchWarnings]);
+  }, [fetchWarnings, REFRESH_INTERVAL]);
 
   const getRiskClass = (level) => {
     switch (level?.toLowerCase()) {
@@ -174,8 +182,8 @@ function EarlyWarningAlerts() {
           <span className="early-warning-live-dot"></span>
 
           <span>
-          Auto-refresh enabled · Every 30s
-        </span>
+              Auto-refresh enabled · Every {dashboardRefreshSeconds}s
+          </span>
 
           {refreshing && (
               <span className="early-warning-updating">

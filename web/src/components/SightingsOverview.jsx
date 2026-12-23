@@ -11,13 +11,20 @@ import {
 
 import { apiFetch } from "../services/apiClient";
 import "./SightingsOverview.css";
+import {
+    useRefreshPreferences,
+} from "../context/RefreshPreferencesContext";
 
 const API_URL =
     "http://localhost:5000/api/sightings/summary";
 
-const REFRESH_INTERVAL = 30000;
-
 function SightingsOverview() {
+    const { dashboardRefreshSeconds } =
+        useRefreshPreferences();
+
+    const REFRESH_INTERVAL =
+        dashboardRefreshSeconds * 1000;
+
     const [summary, setSummary] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -181,8 +188,7 @@ function SightingsOverview() {
 
             <p className="sgo-auto-refresh">
                 <span className="sgo-refresh-dot" />
-
-                Auto-refresh enabled · Every 30s
+                    Auto-refresh enabled · Every {dashboardRefreshSeconds}s
             </p>
 
             {error && (

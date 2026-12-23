@@ -23,6 +23,7 @@ import Reports from "./pages/Reports";
 import Users from "./pages/Users";
 import RiskZones from "./pages/RiskZones";
 import Sightings from "./pages/Sightings";
+import SettingsPage from "./pages/Settings";
 
 import { useAuth } from "./context/AuthContext";
 
@@ -42,6 +43,7 @@ function App() {
   const [activePage, setActivePage] = useState("Dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [dashboardRefreshKey, setDashboardRefreshKey] = useState(0);
+  const [profileOverride, setProfileOverride] = useState(null);
   const {
     user,
     isAdmin,
@@ -57,7 +59,7 @@ function App() {
   const visibleMenuItems = menuItems.filter(
       (item) =>
           isAdmin ||
-          !["Settings", "Users", "User Management"].includes(item.name)
+          !["Users", "User Management"].includes(item.name)
   );
 
   return (
@@ -115,7 +117,11 @@ function App() {
                 }}
             />
             <div className="eg-auth-user">
-              <strong>{user.full_name}</strong>
+              <strong>
+                {profileOverride?.id === user.id
+                    ? profileOverride.full_name
+                    : user.full_name}
+              </strong>
 
               <span className="eg-auth-role">
                 {user.role}
@@ -152,6 +158,10 @@ function App() {
             <Alerts />
         ) : activePage === "Reports" ? (
             <Reports />
+        ) : activePage === "Settings" ? (
+            <SettingsPage
+                onProfileUpdated={setProfileOverride}
+            />
         ) : activePage === "User Management" && isAdmin ? (
             <Users />
         ) : (

@@ -10,11 +10,19 @@ import {
 
 import "./AlertsOverview.css";
 import { apiFetch } from "../services/apiClient";
+import {
+  useRefreshPreferences,
+} from "../context/RefreshPreferencesContext";
 
 const API_URL = "http://localhost:5000/api/alerts/summary";
-const REFRESH_INTERVAL = 30000;
 
 function AlertsOverview() {
+  const { dashboardRefreshSeconds } =
+      useRefreshPreferences();
+
+  const REFRESH_INTERVAL =
+      dashboardRefreshSeconds * 1000;
+
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -103,7 +111,7 @@ function AlertsOverview() {
       requestRef.current = null;
       controller?.abort();
     };
-  }, [fetchSummary]);
+  }, [fetchSummary, REFRESH_INTERVAL]);
 
   const cards = [
     {
@@ -164,7 +172,9 @@ function AlertsOverview() {
         <div className="overview-auto-refresh">
           <span className="overview-live-dot"></span>
 
-          <span>Auto-refresh enabled · Every 30s</span>
+          <span>
+              Auto-refresh enabled · Every {dashboardRefreshSeconds}s
+          </span>
 
           {refreshing && (
               <span className="overview-refreshing-text">

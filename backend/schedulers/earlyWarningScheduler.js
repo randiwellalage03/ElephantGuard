@@ -2,8 +2,18 @@ const {
     syncEarlyWarnings,
 } = require("../services/earlyWarningService");
 
-// Run automatic sync every 60 seconds
-const SYNC_INTERVAL = 60 * 1000;
+const DEFAULT_SYNC_INTERVAL_SECONDS = 60;
+
+const VALID_SYNC_INTERVALS = [
+    60,
+    120,
+    180,
+    300,
+];
+
+let schedulerStarting = false;
+
+const pool = require("../config/db");
 
 let schedulerTimer = null;
 let activeSync = null;
@@ -118,10 +128,59 @@ async function runAutomaticSync() {
     }
 }
 
-// Start the automatic scheduler
-function startEarlyWarningScheduler() {
-    if (schedulerTimer !== null) {
-        log("Scheduler already running.");
+// Load saved GPS scheduler configuration
+async function loadSchedulerInterval() {
+    try {
+        const result = await pool.query(`
+            SELECT gps_scheduler_interval_seconds
+            FROM public.system_settings
+            WHERE id = 1
+        `);
+
+        const interval = Number(
+            result.rows[0]
+                ?.gps_scheduler_interval_seconds
+        );
+
+        if (
+            !VALID_SYNC_INTERVALS.includes(interval)
+        ) {
+            logError(
+                "Invalid or missing scheduler configuration. " +
+                "Using default 60-second interval."
+            );
+
+            return DEFAULT_SYNC_INTERVAL_SECONDS;
+        }
+
+        log(
+            `Loaded scheduler interval from database: ` +
+            `${interval} seconds.`
+        );
+
+        return interval;
+
+    } catch (error) {
+        logError(
+            `Unable to load scheduler configuration: ` +
+            `${formatError(error)}`
+        );
+
+        log(
+            "Using default 60-second interval."
+        );
+
+        return DEFAULT_SYNC_INTERVAL_SECONDS;
+    }
+}
+
+// Start automatic scheduler using saved interval
+async function startEarlyWarningScheduler() {
+    if (
+        schedulerTimer !== null ||
+        schedulerStarting
+    ) {
+        log("Scheduler already running or starting.");
         return;
     }
 
@@ -130,16 +189,37 @@ function startEarlyWarningScheduler() {
         return;
     }
 
-    log("Started. Interval: 60 seconds.");
-    log("Mode: stored demo GPS data.");
+    schedulerStarting = true;
 
-    schedulerTimer = setInterval(
-        runAutomaticSync,
-        SYNC_INTERVAL
-    );
+    try {
+        const intervalSeconds =
+            await loadSchedulerInterval();
 
-    // Run the first sync immediately
-    runAutomaticSync();
+        // Prevent timer startup during shutdown
+        if (isStopping) {
+            return;
+        }
+
+        const intervalMs =
+            intervalSeconds * 1000;
+
+        schedulerTimer = setInterval(
+            runAutomaticSync,
+            intervalMs
+        );
+
+        log(
+            `Started. Interval: ${intervalSeconds} seconds.`
+        );
+
+        log("Mode: stored demo GPS data.");
+
+        // Run the first sync immediately
+        runAutomaticSync();
+
+    } finally {
+        schedulerStarting = false;
+    }
 }
 
 // Stop scheduler and wait for active sync

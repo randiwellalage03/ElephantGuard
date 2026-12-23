@@ -12,10 +12,16 @@ import {
 
 import "./NotificationBell.css";
 import { apiFetch } from "../services/apiClient";
+import {
+    useRefreshPreferences,
+} from "../context/RefreshPreferencesContext";
 
 const API_URL = "http://localhost:5000/api/notifications";
 
 function NotificationBell({ onViewAlerts }) {
+    const { notificationRefreshSeconds } =
+            useRefreshPreferences();
+
     const [isOpen, setIsOpen] = useState(false);
     const [notifications, setNotifications] = useState([]);
     const [unreadCount, setUnreadCount] = useState(null);
@@ -69,19 +75,41 @@ function NotificationBell({ onViewAlerts }) {
         }
     }, []);
 
+    // Notification component lifecycle
     useEffect(() => {
         const controller = new AbortController();
+
         lifetimeRef.current = controller;
+
         busyRef.current = false;
+
         fetchNotifications();
-        const timer = setInterval(fetchNotifications, 30000);
+
         return () => {
-            clearInterval(timer);
             controller.abort();
+
             lifetimeRef.current = null;
+
             busyRef.current = false;
         };
+
     }, [fetchNotifications]);
+
+    // Dynamic automatic refresh timer
+    useEffect(() => {
+        const timer = setInterval(
+            fetchNotifications,
+            notificationRefreshSeconds * 1000
+        );
+
+        return () => {
+            clearInterval(timer);
+        };
+
+    }, [
+        fetchNotifications,
+        notificationRefreshSeconds,
+    ]);
 
     const markRead = async (id = null) => {
         const controller = lifetimeRef.current;
@@ -270,7 +298,11 @@ function NotificationBell({ onViewAlerts }) {
                     </div>
 
                     <div className="notification-toolbar">
-                        <span>{refreshing ? "Refreshing..." : "Auto refresh: 30s"}</span>
+                        <span>
+                            {refreshing
+                                ? "Refreshing..."
+                                : `Auto refresh: ${notificationRefreshSeconds}s`}
+                        </span>
                         <button type="button" className="notification-read-btn"
                                 disabled={!unreadCount || refreshing || updating !== null}
                                 onClick={() => markRead()}>

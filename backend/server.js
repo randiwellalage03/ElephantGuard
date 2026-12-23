@@ -13,6 +13,7 @@ const reportRoutes = require("./routes/reportRoutes");
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const sightingRoutes = require("./routes/sightingRoutes");
+const settingsRoutes = require("./routes/settingsRoutes");
 
 const {
   startEarlyWarningScheduler,
@@ -45,6 +46,7 @@ app.use(cors({
 app.use(express.json());
 app.use(sessionMiddleware);
 app.use("/api/auth", authRoutes);
+app.use("/api/settings", settingsRoutes);
 app.use(
     "/api",
     requireAuthTransport,
